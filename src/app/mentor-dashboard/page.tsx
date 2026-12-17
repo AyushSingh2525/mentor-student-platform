@@ -325,14 +325,32 @@ export default function MentorDashboard() {
                   </div>
                 )}
                 {session.status === "accepted" && (
+                  <div className="mt-5 flex flex-col gap-3">
                   <button
                     onClick={() => {
                       window.location.href = `/chat/${session.id}`;
                     }}
-                    className="mt-5 w-full rounded-lg bg-cyan-500 px-4 py-3 font-semibold text-slate-950 hover:bg-cyan-400"
-                  >
+                  className="w-full rounded-lg bg-cyan-500 px-4 py-3 font-semibold text-slate-950 hover:bg-cyan-400">
                     Open Chat →
                   </button>
+
+                  <button
+                    onClick={() => {
+                      window.location.href = `/editor/${session.id}`;
+                    }}
+                  className="w-full rounded-lg bg-emerald-500 px-4 py-3 font-semibold text-white hover:bg-emerald-400">
+                    Open Code Editor →
+                  </button>
+
+                  <button
+                    onClick={() => {
+                      window.location.href = `/video/${session.id}`;
+                    }}
+                    className="w-full rounded-lg bg-purple-600 px-4 py-3 font-semibold text-white hover:bg-purple-500"
+                  >
+                    Join Video Call →
+                  </button>
+                  </div>
                 )}
               </div>
             ))}
