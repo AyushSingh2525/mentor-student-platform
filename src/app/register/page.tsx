@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { API_URL } from "@/lib/api";
 
 export default function RegisterPage() {
   const [fullName, setFullName] = useState("");
@@ -17,9 +18,9 @@ export default function RegisterPage() {
     setLoading(true);
 
     const endpoint =
-      role === "student"
-        ? "http://127.0.0.1:8000/auth/register/student"
-        : "http://127.0.0.1:8000/auth/register/mentor";
+    role === "student"
+      ? `${API_URL}/auth/register/student`
+      : `${API_URL}/auth/register/mentor`;
 
     try {
       const response = await fetch(endpoint, {

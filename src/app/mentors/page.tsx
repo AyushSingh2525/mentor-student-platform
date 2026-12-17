@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import { API_URL } from "@/lib/api";
 
 interface Mentor {
   id: number;
@@ -33,7 +34,7 @@ export default function MentorsPage() {
 
     try {
       const response = await fetch(
-        `http://127.0.0.1:8000/mentors/?search=${encodeURIComponent(search)}`
+        `${API_URL}/mentors/?search=${encodeURIComponent(search)}`
       );
 
       if (!response.ok) {
@@ -74,7 +75,7 @@ export default function MentorsPage() {
     setBookingLoading(true);
 
     try {
-      const response = await fetch("http://127.0.0.1:8000/sessions/", {
+      const response = await fetch(`${API_URL}/sessions/`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

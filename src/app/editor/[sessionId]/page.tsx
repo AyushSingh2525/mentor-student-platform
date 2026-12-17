@@ -3,6 +3,7 @@
 
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
+import { API_URL } from "@/lib/api";
 
 interface CodeDocument {
   session_id: number;
@@ -15,8 +16,6 @@ interface CodeDocument {
 function EditorContent() {
   const params = useParams();
   const sessionId = params.sessionId as string;
-
-  const API_URL = "http://127.0.0.1:8000";
 
   const [code, setCode] = useState("");
   const [language, setLanguage] = useState("python");

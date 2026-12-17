@@ -3,8 +3,7 @@
 
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
-
-const API_URL = "http://127.0.0.1:8000";
+import { API_URL, WS_URL } from "@/lib/api";
 
 function VideoCallContent() {
   const params = useParams();
@@ -193,9 +192,8 @@ function VideoCallContent() {
       }
 
       const socket = new WebSocket(
-        `ws://127.0.0.1:8000/video/ws/${sessionId}`
-      );
-
+        `${WS_URL}/video/ws/${sessionId}`
+    );
       socketRef.current = socket;
 
       socket.onopen = () => {

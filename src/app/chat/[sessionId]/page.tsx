@@ -4,6 +4,7 @@
 import { useEffect, useState, FormEvent } from "react";
 import { Suspense } from "react";
 import { useParams } from "next/navigation";
+import { API_URL } from "@/lib/api";
 
 interface ChatMessage {
   id: number;
@@ -22,8 +23,6 @@ function ChatContent() {
   const [userId, setUserId] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-
-  const API_URL = "http://127.0.0.1:8000";
 
   async function fetchMessages() {
     const token = sessionStorage.getItem("access_token");

@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { API_URL } from "@/lib/api";
 
 interface User {
   id: number;
@@ -41,7 +42,7 @@ export default function MentorDashboard() {
 
       try {
         const response = await fetch(
-          "http://127.0.0.1:8000/auth/me",
+          `${API_URL}/auth/me`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -80,7 +81,7 @@ export default function MentorDashboard() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/sessions/",
+        `${API_URL}/sessions/`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -117,7 +118,7 @@ export default function MentorDashboard() {
 
     try {
       const response = await fetch(
-        `http://127.0.0.1:8000/sessions/${sessionId}/status`,
+        `${API_URL}/sessions/${sessionId}/status`,
         {
           method: "PATCH",
           headers: {
