@@ -30,6 +30,12 @@ export default function MentorDashboard() {
   const [sessionError, setSessionError] = useState("");
   const [actionLoading, setActionLoading] = useState<number | null>(null);
   const [message, setMessage] = useState("");
+  const [expertise, setExpertise] = useState("");
+  const [experience, setExperience] = useState(0);
+  const [bio, setBio] = useState("");
+  const [hourlyRate, setHourlyRate] = useState(0);
+  const [profileLoading, setProfileLoading] = useState(false);
+  const [profileMessage, setProfileMessage] = useState("");
 
   useEffect(() => {
     const fetchDashboard = async () => {
@@ -65,6 +71,7 @@ export default function MentorDashboard() {
 
         setUser(data);
         await fetchSessions(token);
+        await fetchMentorProfile(token);
       } catch {
         alert("Unable to connect to the server.");
       } finally {
@@ -75,6 +82,33 @@ export default function MentorDashboard() {
     fetchDashboard();
   }, []);
 
+  const fetchMentorProfile = async (token: string) => {
+  try {
+    const response = await fetch(
+      `${API_URL}/mentors/me/profile`,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Unable to load mentor profile.");
+    }
+
+    const data = await response.json();
+
+    setExpertise(data.expertise || "");
+    setExperience(data.experience || 0);
+    setBio(data.bio || "");
+    setHourlyRate(data.hourly_rate || 0);
+  } catch (error) {
+    setProfileMessage(
+      error instanceof Error ? error.message : "Unable to load profile."
+    );
+  }
+};
   const fetchSessions = async (token: string) => {
     setSessionLoading(true);
     setSessionError("");
@@ -102,6 +136,56 @@ export default function MentorDashboard() {
     }
   };
 
+  const saveMentorProfile = async () => {
+  const token = sessionStorage.getItem("access_token");
+
+  if (!token) {
+    window.location.href = "/login";
+    return;
+  }
+
+  setProfileLoading(true);
+  setProfileMessage("");
+
+  try {
+    const response = await fetch(
+      `${API_URL}/mentors/me/profile`,
+      {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          expertise,
+          experience,
+          bio,
+          hourly_rate: hourlyRate,
+        }),
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        typeof data.detail === "string"
+          ? data.detail
+          : "Unable to save mentor profile."
+      );
+    }
+
+    setProfileMessage("Profile saved successfully!");
+  } catch (error) {
+    setProfileMessage(
+      error instanceof Error
+        ? error.message
+        : "Something went wrong."
+    );
+  } finally {
+    setProfileLoading(false);
+  }
+};
   const updateSessionStatus = async (
     sessionId: number,
     status: "accepted" | "rejected"
@@ -360,24 +444,105 @@ export default function MentorDashboard() {
 
         </div>
 
-        {/* Profile */}
-        <div className="mt-8 rounded-xl border border-slate-800 bg-[#101827] p-6">
+{/* Profile */}
+<div className="mt-8 rounded-xl border border-slate-800 bg-[#101827] p-6">
+  <h3 className="text-lg font-semibold">Your Profile</h3>
 
-          <h3 className="text-lg font-semibold">Your Profile</h3>
+  <div className="mt-4 space-y-4">
+    <div>
+      <label className="mb-2 block text-sm text-slate-300">
+        Full Name
+      </label>
+      <input
+        value={user?.full_name || ""}
+        disabled
+        className="w-full rounded-lg border border-slate-700 bg-slate-900 p-3 text-white"
+      />
+    </div>
 
-          <p className="mt-4 text-slate-400">
-            Name: <span className="text-white">{user?.full_name}</span>
-          </p>
+    <div>
+      <label className="mb-2 block text-sm text-slate-300">
+        Email
+      </label>
+      <input
+        value={user?.email || ""}
+        disabled
+        className="w-full rounded-lg border border-slate-700 bg-slate-900 p-3 text-white"
+      />
+    </div>
 
-          <p className="mt-2 text-slate-400">
-            Email: <span className="text-white">{user?.email}</span>
-          </p>
+    <div>
+      <label className="mb-2 block text-sm text-slate-300">
+        Expertise
+      </label>
+      <input
+        value={expertise}
+        onChange={(e) => setExpertise(e.target.value)}
+        placeholder="Python, FastAPI, Web Development"
+        maxLength={255}
+        className="w-full rounded-lg border border-slate-700 bg-slate-900 p-3 text-white"
+      />
+    </div>
 
-          <p className="mt-2 text-slate-400">
-            Role: <span className="text-cyan-400">{user?.role}</span>
-          </p>
+    <div>
+      <label className="mb-2 block text-sm text-slate-300">
+        Experience (Years)
+      </label>
+      <input
+        type="number"
+        min="0"
+        max="50"
+        value={experience}
+        onChange={(e) => setExperience(Number(e.target.value))}
+        className="w-full rounded-lg border border-slate-700 bg-slate-900 p-3 text-white"
+      />
+    </div>
 
-        </div>
+    <div>
+      <label className="mb-2 block text-sm text-slate-300">
+        Bio
+      </label>
+      <textarea
+        value={bio}
+        onChange={(e) => setBio(e.target.value)}
+        placeholder="Tell students about yourself..."
+        minLength={10}
+        maxLength={1000}
+        rows={4}
+        className="w-full rounded-lg border border-slate-700 bg-slate-900 p-3 text-white"
+      />
+    </div>
+
+    <div>
+      <label className="mb-2 block text-sm text-slate-300">
+        Hourly Rate (₹)
+      </label>
+      <input
+        type="number"
+        min="0"
+        max="100000"
+        step="0.01"
+        value={hourlyRate}
+        onChange={(e) => setHourlyRate(Number(e.target.value))}
+        className="w-full rounded-lg border border-slate-700 bg-slate-900 p-3 text-white"
+      />
+    </div>
+
+  <button
+      onClick={saveMentorProfile}
+      disabled={profileLoading}
+      className="rounded-lg bg-cyan-500 px-6 py-3 font-semibold text-slate-950 hover:bg-cyan-400 disabled:opacity-50"
+      >
+      {profileLoading ? "Saving..." : "Save Profile"}
+      </button>
+
+      {profileMessage && (
+        <p className="text-sm text-cyan-400">
+          {profileMessage}
+        </p>
+      )}
+    </div>
+  </div>
 
       </section>
     </main>

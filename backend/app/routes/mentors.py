@@ -91,3 +91,27 @@ def update_mentor_profile(
         "bio": profile.bio,
         "hourly_rate": profile.hourly_rate
     }
+# Get logged-in mentor profile
+@router.get("/me/profile")
+def get_mentor_profile(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(require_role("mentor"))
+):
+    profile = db.query(MentorProfile).filter(
+        MentorProfile.user_id == current_user.id
+    ).first()
+
+    if profile is None:
+        return {
+            "expertise": "",
+            "experience": 0,
+            "bio": "",
+            "hourly_rate": 0
+        }
+
+    return {
+        "expertise": profile.expertise or "",
+        "experience": profile.experience or 0,
+        "bio": profile.bio or "",
+        "hourly_rate": profile.hourly_rate or 0
+    }
