@@ -79,21 +79,29 @@ mentor-student-platform/
 │   │   │   ├── mentors.py
 │   │   │   └── sessions.py
 │   │   ├── models/
-│   │   └── ...
+│   │   └── schemas/
 │   ├── main.py
 │   └── requirements.txt
 │
 ├── frontend/
 │   ├── src/
 │   │   └── app/
+|   |        └── chat/
+|   |        └──editor/
+|   |        └──student-dashboard/
+|   |        └── register/
+|   |        └── mentor-dashboard/
+|   |        └── mentors/
+|   |        └── video
+|   |        └──login
 │   ├── public/
 │   ├── package.json
-│   └── ...
+│   └── layout.tsx
+|   └──page.tsx
+|   └──globals.css
 │
 └── README.md
 ```
-
-*Note: The folder structure above is illustrative. Adjust it according to your actual project folders.*
 
 ## ⚙️ Installation & Setup
 
