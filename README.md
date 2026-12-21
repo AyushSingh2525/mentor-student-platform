@@ -101,7 +101,8 @@ mentor-student-platform/
 |   └──globals.css
 │
 └── README.md
-```
+└──.env
+└──.gitignore
 
 ## ⚙️ Installation & Setup
 
