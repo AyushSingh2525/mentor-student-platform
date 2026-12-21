@@ -1,36 +1,218 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MentorConnect – Mentor & Student Platform
 
-## Getting Started
+## 📌 About the Project
 
-First, run the development server:
+MentorConnect is a web-based platform designed to connect students with experienced mentors. It helps students find suitable mentors, book mentoring sessions, and receive guidance to improve their technical and professional skills.
+
+The platform provides separate dashboards for students and mentors, making the mentoring process easier to manage.
+
+## 🎯 Project Objectives
+
+- Connect students with experienced mentors.
+- Help students discover mentors based on their expertise.
+- Allow students to request mentoring sessions.
+- Enable mentors to manage and accept session requests.
+- Provide role-based authentication for students and mentors.
+
+## 🚀 Features
+
+### Student Features
+- Student registration and login.
+- Student dashboard.
+- Browse and search mentors.
+- View mentor information and expertise.
+- Request mentoring sessions.
+- Track session requests.
+
+### Mentor Features
+- Mentor registration and login.
+- Mentor dashboard.
+- Create and update mentor profiles.
+- Display expertise, experience, bio, and hourly rate.
+- View student session requests.
+- Accept session requests.
+
+### Authentication & Security
+- JWT-based authentication.
+- Password hashing.
+- Role-based access control.
+- Protected API endpoints.
+
+## 🛠️ Technologies Used
+
+### Frontend
+- Next.js
+- React.js
+- TypeScript
+- HTML
+- CSS
+
+### Backend
+- Python
+- FastAPI
+- SQLAlchemy
+- Pydantic
+
+### Database
+- Supabase
+- PostgreSQL
+
+### Authentication
+- JSON Web Tokens (JWT)
+- Argon2 Password Hashing
+
+### Development Tools
+- Visual Studio Code
+- Git
+- GitHub
+- Postman / Swagger UI
+
+## 📂 Project Structure
+
+```text
+mentor-student-platform/
+│
+├── backend/
+│   ├── app/
+│   │   ├── routes/
+│   │   │   ├── auth.py
+│   │   │   ├── mentors.py
+│   │   │   └── sessions.py
+│   │   ├── models/
+│   │   └── ...
+│   ├── main.py
+│   └── requirements.txt
+│
+├── frontend/
+│   ├── src/
+│   │   └── app/
+│   ├── public/
+│   ├── package.json
+│   └── ...
+│
+└── README.md
+```
+
+*Note: The folder structure above is illustrative. Adjust it according to your actual project folders.*
+
+## ⚙️ Installation & Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd mentor-student-platform
+```
+
+### 2. Backend Setup
+
+Open the backend folder:
+
+```bash
+cd backend
+```
+
+Create a virtual environment:
+
+```bash
+python -m venv venv
+```
+
+Activate the environment on Windows:
+
+```powershell
+.\venv\Scripts\Activate
+```
+
+Install dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Configure your environment variables in a `.env` file according to your backend configuration.
+
+Start the backend server:
+
+```bash
+uvicorn main:app --reload
+```
+
+Backend URL:
+
+http://127.0.0.1:8000
+
+API Documentation:
+
+http://127.0.0.1:8000/docs
+
+### 3. Frontend Setup
+
+Open a new terminal:
+
+```bash
+cd frontend
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open the application:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+http://localhost:3000
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🗄️ Database
 
-## Learn More
+MentorConnect uses Supabase PostgreSQL as its database.
 
-To learn more about Next.js, take a look at the following resources:
+The main database entities include:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Users
+- Student Profiles
+- Mentor Profiles
+- Mentoring Sessions
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🔐 Authentication Flow
 
-## Deploy on Vercel
+1. Users register as either a student or mentor.
+2. Passwords are securely hashed before storage.
+3. Users log in using their registered credentials.
+4. The backend generates a JWT access token.
+5. Protected APIs verify the token and user role.
+6. Users access their respective dashboards.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🔮 Future Enhancements
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Real-time chat between students and mentors.
+- Integrated video calling.
+- Collaborative code editor.
+- Advanced mentor search and filtering.
+- Session scheduling and notifications.
+- Improved user experience and interface.
+
+## 👨‍💻 Project Information
+
+**Project Name:** MentorConnect
+
+**Project Type:** Full-Stack Web Application
+
+**Frontend:** Next.js
+
+**Backend:** FastAPI
+
+**Database:** Supabase PostgreSQL
+
+**Developed By:** Ayush
+
+## 📄 License
+
+This project was developed for educational and learning purposes.
